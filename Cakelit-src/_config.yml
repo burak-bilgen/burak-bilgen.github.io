@@ -1,0 +1,9 @@
+# Jekyll site for GitHub Pages: landing, support and privacy pages.
+# Built by .github/workflows/pages.yml, which also copies in docs/privacy-policy.md
+# (the single source of the policy) and the fonts from Sources/Fonts.
+title: Cakelit
+markdown: kramdown
+exclude: [README.md]
+include: [flags.json]
+
+baseurl: /Cakelit

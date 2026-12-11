@@ -1,0 +1,12 @@
+{
+  "flags": {
+    "askForBirthday": true,
+    "cardStudio": true,
+    "arCake": true,
+    "liveActivity": true,
+    "giftBudget": true,
+    "widgetThemes": true,
+    "familyList": true
+  },
+  "minimumBuild": {}
+}

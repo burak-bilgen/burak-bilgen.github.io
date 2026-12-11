@@ -1,0 +1,126 @@
+---
+layout: default
+title: Your birthday
+permalink: /add/
+---
+<style>
+  .card { background: rgba(246,235,221,.05); border: 1px solid rgba(246,235,221,.1); border-radius: 28px; padding: 24px; }
+  label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(246,235,221,.6); margin: 18px 0 6px; }
+  input, select { width: 100%; font: inherit; color: var(--cream); background: rgba(246,235,221,.07); border: 1px solid rgba(246,235,221,.15); border-radius: 16px; padding: 14px 16px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  button, .button { display: block; width: 100%; margin-top: 24px; font: 700 18px "Bricolage", system-ui, sans-serif; color: var(--night); background: var(--ember); border: 0; border-radius: 999px; padding: 16px; text-align: center; text-decoration: none; cursor: pointer; }
+  .ghost { background: rgba(246,235,221,.1); color: var(--cream); }
+  .note { font-size: 14px; color: rgba(246,235,221,.55); }
+  [hidden] { display: none !important; }
+  .error { color: var(--honey); font-size: 14px; }
+</style>
+
+<section id="ask" hidden>
+  <h1 data-t="askTitle">When’s your birthday?</h1>
+  <p data-t="askLead">Someone would like to remember it. Pick your date and send the link back to them.</p>
+  <form class="card" id="form" novalidate>
+    <label for="name" data-t="name">Your name</label>
+    <input id="name" maxlength="60" autocomplete="name" required>
+    <div class="row">
+      <div><label for="day" data-t="day">Day</label><select id="day"></select></div>
+      <div><label for="month" data-t="month">Month</label><select id="month"></select></div>
+    </div>
+    <label for="year" data-t="year">Year (optional)</label>
+    <input id="year" inputmode="numeric" maxlength="4" placeholder="—">
+    <p class="error" id="error" hidden></p>
+    <button type="submit" data-t="send">Send it back</button>
+    <p class="note" data-t="private">Your date stays in the link you send. It isn’t stored or sent anywhere else.</p>
+  </form>
+</section>
+
+<section id="reply" hidden>
+  <h1 id="replyTitle"></h1>
+  <p id="replyDate"></p>
+  <a class="button" id="open" data-t="open">Add in Cakelit</a>
+  <p class="note" data-t="noApp">Don’t have Cakelit yet? It’s on the App Store for iPhone.</p>
+</section>
+
+<section id="sent" hidden>
+  <h1 data-t="sentTitle">Thank you!</h1>
+  <p data-t="sentLead">If sharing didn’t open, copy the link and send it yourself:</p>
+  <input id="link" readonly>
+  <button class="ghost" id="copy" data-t="copy">Copy link</button>
+</section>
+
+<script>
+(function () {
+  var T = {
+    en: { askTitle: "When’s your birthday?", askLead: "Someone would like to remember it. Pick your date and send the link back to them.", name: "Your name", day: "Day", month: "Month", year: "Year (optional)", send: "Send it back", private: "Your date stays in the link you send. It isn’t stored or sent anywhere else.", open: "Add in Cakelit", noApp: "Don’t have Cakelit yet? It’s on the App Store for iPhone.", sentTitle: "Thank you!", sentLead: "If sharing didn’t open, copy the link and send it yourself:", copy: "Copy link", copied: "Copied", needName: "Add your name first.", badDate: "That date doesn’t exist.", replyTitle: "Add {name} to your cake?", shareText: "Here’s my birthday 🎂" },
+    tr: { askTitle: "Doğum günün ne zaman?", askLead: "Biri onu hatırlamak istiyor. Tarihini seç ve bağlantıyı ona geri gönder.", name: "Adın", day: "Gün", month: "Ay", year: "Yıl (isteğe bağlı)", send: "Geri gönder", private: "Tarihin yalnızca gönderdiğin bağlantıda durur. Hiçbir yere kaydedilmez ya da gönderilmez.", open: "Cakelit’e ekle", noApp: "Cakelit’in yok mu? iPhone için App Store’da.", sentTitle: "Teşekkürler!", sentLead: "Paylaşım açılmadıysa bağlantıyı kopyalayıp kendin gönder:", copy: "Bağlantıyı kopyala", copied: "Kopyalandı", needName: "Önce adını yaz.", badDate: "Böyle bir tarih yok.", replyTitle: "{name} pastana eklensin mi?", shareText: "İşte doğum günüm 🎂" },
+    de: { askTitle: "Wann hast du Geburtstag?", askLead: "Jemand möchte sich daran erinnern. Wähl dein Datum und schick den Link zurück.", name: "Dein Name", day: "Tag", month: "Monat", year: "Jahr (optional)", send: "Zurückschicken", private: "Dein Datum steht nur im Link, den du schickst. Es wird nirgends gespeichert oder sonst gesendet.", open: "In Cakelit hinzufügen", noApp: "Noch kein Cakelit? Gibt’s im App Store fürs iPhone.", sentTitle: "Danke!", sentLead: "Falls Teilen nicht aufging, kopier den Link und schick ihn selbst:", copy: "Link kopieren", copied: "Kopiert", needName: "Gib zuerst deinen Namen ein.", badDate: "Dieses Datum gibt es nicht.", replyTitle: "{name} zu deinem Kuchen hinzufügen?", shareText: "Hier ist mein Geburtstag 🎂" },
+    es: { askTitle: "¿Cuándo es tu cumpleaños?", askLead: "Alguien quiere recordarlo. Elige tu fecha y devuélvele el enlace.", name: "Tu nombre", day: "Día", month: "Mes", year: "Año (opcional)", send: "Devolver", private: "Tu fecha solo va en el enlace que envías. No se guarda ni se envía a ningún otro sitio.", open: "Añadir en Cakelit", noApp: "¿Aún no tienes Cakelit? Está en la App Store para iPhone.", sentTitle: "¡Gracias!", sentLead: "Si no se abrió compartir, copia el enlace y envíalo tú:", copy: "Copiar enlace", copied: "Copiado", needName: "Escribe primero tu nombre.", badDate: "Esa fecha no existe.", replyTitle: "¿Añadir a {name} a tu pastel?", shareText: "Este es mi cumpleaños 🎂" },
+    fr: { askTitle: "C’est quand, ton anniversaire ?", askLead: "Quelqu’un aimerait s’en souvenir. Choisis ta date et renvoie-lui le lien.", name: "Ton prénom", day: "Jour", month: "Mois", year: "Année (facultatif)", send: "Renvoyer", private: "Ta date reste dans le lien que tu envoies. Elle n’est ni enregistrée ni envoyée ailleurs.", open: "Ajouter dans Cakelit", noApp: "Pas encore Cakelit ? Il est sur l’App Store pour iPhone.", sentTitle: "Merci !", sentLead: "Si le partage ne s’est pas ouvert, copie le lien et envoie-le toi-même :", copy: "Copier le lien", copied: "Copié", needName: "Indique d’abord ton prénom.", badDate: "Cette date n’existe pas.", replyTitle: "Ajouter {name} à ton gâteau ?", shareText: "Voici mon anniversaire 🎂" },
+    it: { askTitle: "Quando è il tuo compleanno?", askLead: "Qualcuno vorrebbe ricordarlo. Scegli la data e rimandagli il link.", name: "Il tuo nome", day: "Giorno", month: "Mese", year: "Anno (facoltativo)", send: "Rimanda", private: "La tua data resta nel link che invii. Non viene salvata né inviata altrove.", open: "Aggiungi in Cakelit", noApp: "Non hai ancora Cakelit? È sull’App Store per iPhone.", sentTitle: "Grazie!", sentLead: "Se la condivisione non si è aperta, copia il link e invialo tu:", copy: "Copia link", copied: "Copiato", needName: "Scrivi prima il tuo nome.", badDate: "Questa data non esiste.", replyTitle: "Aggiungere {name} alla tua torta?", shareText: "Ecco il mio compleanno 🎂" },
+    pt: { askTitle: "Quando é seu aniversário?", askLead: "Alguém quer lembrar dele. Escolha sua data e mande o link de volta.", name: "Seu nome", day: "Dia", month: "Mês", year: "Ano (opcional)", send: "Mandar de volta", private: "Sua data fica só no link que você envia. Não é salva nem enviada para nenhum outro lugar.", open: "Adicionar no Cakelit", noApp: "Ainda não tem o Cakelit? Está na App Store para iPhone.", sentTitle: "Obrigado!", sentLead: "Se o compartilhamento não abriu, copie o link e envie você mesmo:", copy: "Copiar link", copied: "Copiado", needName: "Escreva seu nome primeiro.", badDate: "Essa data não existe.", replyTitle: "Adicionar {name} ao seu bolo?", shareText: "Este é meu aniversário 🎂" }
+  };
+  var lang = (navigator.language || "en").toLowerCase().slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (el) { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
+
+  var page = location.origin + location.pathname;
+  var params = new URLSearchParams(location.hash.slice(1));
+
+  function daysIn(m, y) { return new Date(y || 2000, m, 0).getDate(); }
+  function valid(m, d, y) { return m >= 1 && m <= 12 && d >= 1 && d <= daysIn(m, y); }
+  function show(id) { ["ask", "reply", "sent"].forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
+
+  if (params.has("n") && params.has("m") && params.has("d")) {
+    var name = params.get("n").trim().slice(0, 60), m = +params.get("m"), d = +params.get("d"), y = params.get("y") ? +params.get("y") : null;
+    if (name && valid(m, d, y)) {
+      document.getElementById("replyTitle").textContent = t.replyTitle.replace("{name}", name);
+      var date = new Date(y || 2000, m - 1, d);
+      document.getElementById("replyDate").textContent = date.toLocaleDateString(navigator.language, y ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+      var app = new URLSearchParams({ n: name, m: m, d: d });
+      if (y) app.set("y", y);
+      document.getElementById("open").href = "cakelit://add?" + app.toString();
+      show("reply");
+      return;
+    }
+  }
+
+  var month = document.getElementById("month"), day = document.getElementById("day");
+  for (var i = 1; i <= 12; i++) {
+    var o = document.createElement("option"); o.value = i;
+    o.textContent = new Date(2000, i - 1, 1).toLocaleDateString(navigator.language, { month: "long" });
+    month.appendChild(o);
+  }
+  function fillDays() {
+    var keep = +day.value || 1, n = daysIn(+month.value, 2000);
+    day.innerHTML = "";
+    for (var k = 1; k <= n; k++) { var o = document.createElement("option"); o.value = k; o.textContent = k; day.appendChild(o); }
+    day.value = Math.min(keep, n);
+  }
+  month.addEventListener("change", fillDays);
+  fillDays();
+  show("ask");
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var error = document.getElementById("error");
+    var name = document.getElementById("name").value.replace(/\s+/g, " ").trim().slice(0, 60);
+    var m = +month.value, d = +day.value, yText = document.getElementById("year").value.trim();
+    var y = /^\d{4}$/.test(yText) && +yText >= 1900 && +yText <= new Date().getFullYear() ? +yText : null;
+    if (!name) { error.textContent = t.needName; error.hidden = false; return; }
+    if (!valid(m, d, y)) { error.textContent = t.badDate; error.hidden = false; return; }
+    var reply = new URLSearchParams({ n: name, m: m, d: d });
+    if (y) reply.set("y", y);
+    var link = page + "#" + reply.toString();
+    document.getElementById("link").value = link;
+    show("sent");
+    if (navigator.share) navigator.share({ text: t.shareText, url: link }).catch(function () {});
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var link = document.getElementById("link");
+    (navigator.clipboard ? navigator.clipboard.writeText(link.value) : Promise.reject()).then(function () {
+      document.getElementById("copy").textContent = t.copied;
+    }).catch(function () { link.select(); document.execCommand("copy"); });
+  });
+})();
+</script>
