@@ -70,6 +70,10 @@ Birthday reminders are local notifications. They are scheduled on your iPhone by
 
 Now and then Cakelit downloads a small public file from our website that switches features on or off (for example, to pause a feature that has a problem). It is a plain download, the same for everyone: Cakelit sends nothing about you with it, and the request carries no account or device identifier. Like any web request, it reaches GitHub, which hosts the website, from your network address.
 
+## Email
+
+If you write to us, your email address, name and message are kept in our Gmail inbox (Google, United States) to answer you, and deleted at the latest two years after the conversation ends.
+
 ## Analytics, ads and tracking
 
 Cakelit has no analytics and no advertising. The only third-party SDK is RevenueCat, used for purchases as described above. Cakelit does not track you across apps or websites.
@@ -85,6 +89,12 @@ Removing a person in the app deletes them, on every device when iCloud backup is
 ## Children
 
 Cakelit does not knowingly collect personal information from children. Apart from the purchase records described above, it collects nothing.
+
+## Who is responsible, and your rights
+
+The data controller is Burak Bilgen, the developer of Cakelit, reachable at [bilgenworks@gmail.com](mailto:bilgenworks@gmail.com). The only personal data that reaches us or a service working for us is described above: purchase records at RevenueCat, the network address that reaches GitHub, and emails you send us. RevenueCat, GitHub and Google are in the United States, so this data is transferred abroad.
+
+You can ask what data about you is processed, have it corrected or deleted, and object to its use, free of charge, by writing to the address above; we answer within 30 days. For a purchase record, include the order ID from Apple's receipt so we can find it.
 
 ## Changes
 
