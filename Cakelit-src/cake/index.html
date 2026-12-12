@@ -1,0 +1,68 @@
+---
+layout: default
+title: A birthday cake
+permalink: /cake/
+---
+<style>
+  .stage { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 0 24px; }
+  .candle { position: relative; width: 38px; height: 150px; border-radius: 8px; margin-top: 92px; cursor: pointer;
+            background: repeating-linear-gradient(-60deg, var(--tint, #FFC24A) 0 14px, rgba(246,235,221,.85) 14px 20px); }
+  .wick { position: absolute; left: 17px; top: -12px; width: 4px; height: 10px; background: #3A2A26; }
+  .flame { position: absolute; left: -1px; top: -84px; width: 40px; height: 68px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+           background: linear-gradient(to top, #F6EBDD, #FFC24A 45%, #FF6A2B); transform-origin: 50% 100%;
+           animation: flicker 1.2s ease-in-out infinite alternate; transition: transform .5s ease-out, opacity .5s ease-out;
+           box-shadow: 0 0 60px 20px rgba(255,194,74,.25); }
+  .out .flame { transform: scale(.01); opacity: 0; animation: none; }
+  @keyframes flicker { from { transform: scale(1, 1) rotate(-2deg); } to { transform: scale(1.04, 1.08) rotate(2deg); } }
+  .who { font: 800 44px "Bricolage", system-ui, sans-serif; margin: 28px 0 4px; }
+  .line { color: var(--honey); font-weight: 600; font-size: 18px; min-height: 1.4em; }
+  .hint { color: rgba(246,235,221,.5); font-size: 15px; margin-top: 28px; }
+  .out .hint { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .flame { animation: none; } }
+</style>
+
+<div class="stage" id="stage">
+  <div class="candle" id="candle" role="button" tabindex="0" aria-label="Blow out the candle"><div class="wick"></div><div class="flame"></div></div>
+  <div class="who" id="who"></div>
+  <div class="line" id="line"></div>
+  <div class="hint" id="hint">Tap the flame to blow it out</div>
+</div>
+<p class="note" id="made">Sent with Cakelit, the birthday app for iPhone.</p>
+
+<script>
+(function () {
+  var T = {
+    en: { hint: "Tap the flame to blow it out", wish: "Make a wish.", hb: "Happy birthday", today: "{age} today", made: "Sent with Cakelit, the birthday app for iPhone.", title: "A birthday cake for {name}" },
+    de: { hint: "Tipp auf die Flamme, um sie auszublasen", wish: "Wünsch dir was.", hb: "Alles Gute zum Geburtstag", today: "Heute {age}", made: "Gesendet mit Cakelit, der Geburtstags-App fürs iPhone.", title: "Ein Geburtstagskuchen für {name}" },
+    es: { hint: "Toca la llama para soplarla", wish: "Pide un deseo.", hb: "Feliz cumpleaños", today: "Cumple {age} hoy", made: "Enviado con Cakelit, la app de cumpleaños para iPhone.", title: "Un pastel de cumpleaños para {name}" },
+    fr: { hint: "Touche la flamme pour la souffler", wish: "Fais un vœu.", hb: "Joyeux anniversaire", today: "{age} ans aujourd’hui", made: "Envoyé avec Cakelit, l’app d’anniversaires pour iPhone.", title: "Un gâteau d’anniversaire pour {name}" },
+    it: { hint: "Tocca la fiamma per spegnerla", wish: "Esprimi un desiderio.", hb: "Buon compleanno", today: "{age} anni oggi", made: "Inviato con Cakelit, l’app dei compleanni per iPhone.", title: "Una torta di compleanno per {name}" },
+    pt: { hint: "Toque na chama para apagá-la", wish: "Faça um pedido.", hb: "Feliz aniversário", today: "{age} anos hoje", made: "Enviado com o Cakelit, o app de aniversários para iPhone.", title: "Um bolo de aniversário para {name}" }
+  };
+  var lang = (navigator.language || "en").toLowerCase().slice(0, 2);
+  if (!T[lang]) lang = "en";
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  var p = new URLSearchParams(location.hash.slice(1));
+  var name = (p.get("n") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  var age = +p.get("a");
+  var tint = /^[0-9A-Fa-f]{6}$/.test(p.get("t") || "") ? "#" + p.get("t") : null;
+  var stage = document.getElementById("stage");
+  if (tint) stage.style.setProperty("--tint", tint);
+  document.getElementById("who").textContent = name || t.hb;
+  var line = age >= 1 && age <= 130 ? t.today.replace("{age}", age) : (name ? t.hb : "");
+  document.getElementById("line").textContent = line;
+  document.getElementById("hint").textContent = t.hint;
+  document.getElementById("made").textContent = t.made;
+  if (name) document.title = t.title.replace("{name}", name);
+  var candle = document.getElementById("candle");
+  function blow() {
+    if (stage.classList.contains("out")) return;
+    stage.classList.add("out");
+    document.getElementById("line").textContent = t.wish;
+    candle.setAttribute("aria-label", t.wish);
+  }
+  candle.addEventListener("click", blow);
+  candle.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blow(); } });
+})();
+</script>
