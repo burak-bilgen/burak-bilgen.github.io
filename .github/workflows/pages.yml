@@ -1,6 +1,7 @@
 # Builds each app's Jekyll source folder into its own path and publishes Pages.
 # Cakelit-src/ → https://burak-bilgen.github.io/Cakelit/ (pushed by Cakelit's scripts/publish-site.sh).
-# Brightout-src/ → https://burak-bilgen.github.io/Brightout/ (plain HTML, pushed by ForeWiz's scripts/publish-site.sh).
+# Brightout-src/ → https://burak-bilgen.github.io/Brightout/ (plain HTML, pushed by Brightout's scripts/publish-site.sh).
+# ForeWiz-redirect/ → https://burak-bilgen.github.io/ForeWiz/, Brightout's old address, redirected to /Brightout/.
 name: Pages
 
 on:
@@ -31,6 +32,7 @@ jobs:
         run: |
           sudo chown -R "$USER" _site
           cp -R Brightout-src _site/Brightout
+          cp -R ForeWiz-redirect _site/ForeWiz
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/Cakelit/"><title>Cakelit</title><a href="/Cakelit/">Cakelit</a>\n' > _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
