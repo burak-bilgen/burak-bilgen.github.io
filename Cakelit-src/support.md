@@ -36,7 +36,7 @@ Refunds are handled by Apple at [reportaproblem.apple.com](https://reportaproble
 
 ### Will I lose my birthdays if I change phones?
 
-With Cakelit Pro, turn on **iCloud backup** in Cakelit's settings: your people come back on any iPhone signed in to the same Apple Account. Without it, your people are still included in your iPhone's normal iCloud or computer backup, and restoring that backup on the new iPhone brings them back.
+No. **iCloud backup** is free and on by default (Cakelit's settings): your people come back on any iPhone signed in to the same Apple Account. You can also save a backup file there and restore it anywhere. With both off, your people are still included in your iPhone's normal iCloud or computer backup, and restoring that backup on the new iPhone brings them back.
 
 ### Does Cakelit send my contacts anywhere?
 

@@ -6,9 +6,9 @@ permalink: /privacy/
 
 # Cakelit privacy policy
 
-Last updated: 11 December 2026
+Last updated: 22 December 2026
 
-Cakelit is a birthday app. Everything about the people you add stays on your iPhone, and in your own iCloud if you turn on iCloud backup. We never see it.
+Cakelit is a birthday app. Everything about the people you add stays on your iPhone, and in your own iCloud unless you turn iCloud backup off. We never see it.
 
 ## What Cakelit stores
 
@@ -16,11 +16,13 @@ The people you add, their birthdays, the optional birth year, your notes, the gi
 
 There is no account. Cakelit does not send any of this to us, to a server of ours or to anyone else.
 
-## iCloud backup (Cakelit Pro)
+## Wishes written for you (Cakelit Pro)
 
 With Cakelit Pro, wishes can be written for you by Apple Intelligence. The model runs on your iPhone; the name, age, notes and gifts it uses never leave the device, and neither Apple nor we see them.
 
-With Cakelit Pro, iCloud backup keeps a copy of the people you add, their birthdays, your notes and your gift notes in the private iCloud database of your own Apple Account, so they come back on a new iPhone and stay the same on your devices. This data is stored by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), protected by your Apple Account, and is not accessible to us. You can turn iCloud backup off in Cakelit's settings; to delete the copy in iCloud, go to Settings → your name → iCloud → Manage Storage (or Storage) → Cakelit.
+## iCloud backup
+
+iCloud backup keeps a copy of the people you add, their birthdays, your notes and your gift notes in the private iCloud database of your own Apple Account, so they come back on a new iPhone and stay the same on your devices. This data is stored by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), protected by your Apple Account, and is not accessible to us. iCloud backup is on when you are signed in to iCloud. You can turn it off in Cakelit's settings; to delete the copy in iCloud, go to Settings → your name → iCloud → Manage Storage (or Storage) → Cakelit.
 
 ## Cakelit Pro purchases
 
@@ -81,6 +83,10 @@ Cakelit has no analytics and no advertising. The only third-party SDK is Revenue
 ## Backups
 
 Your data is included in your iPhone's normal iCloud or computer backup, under Apple's terms, whether or not iCloud backup is on.
+
+## Backup files
+
+If you choose **Save a backup file** or **Export as CSV**, Cakelit writes the people on your cake to a file and hands it to the place you pick. The file is not encrypted and is yours to keep or delete; we never receive it.
 
 ## Deleting your data
 
